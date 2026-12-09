@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viber</title>
+<body style="font-family:sans-serif;text-align:center;padding:40px">
+<p id="m">Открываю Viber…</p>
+<p><a id="l" href="#">Открыть Viber вручную</a></p>
+<script>
+const n = (new URLSearchParams(location.search).get('n') || '').replace(/\D/g, '');
+if (n) {
+  const u = 'viber://chat?number=%2B' + n;
+  document.getElementById('l').href = u;
+  location.href = u;
+} else {
+  document.getElementById('m').textContent = 'Номер не передан';
+}
+</script>
