@@ -6,9 +6,12 @@
 <p id="m">Открываю Viber…</p>
 <p><a id="l" href="#">Открыть Viber вручную</a></p>
 <script>
-const n = (new URLSearchParams(location.search).get('n') || '').replace(/\D/g, '');
+const p = new URLSearchParams(location.search);
+const n = (p.get('n') || '').replace(/\D/g, '');
+const t = p.get('t') || '';
 if (n) {
-  const u = 'viber://chat?number=%2B' + n;
+  let u = 'viber://chat?number=%2B' + n;
+  if (t) u += '&draft=' + encodeURIComponent(t);
   document.getElementById('l').href = u;
   location.href = u;
 } else {
